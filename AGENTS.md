@@ -57,12 +57,14 @@ fallback.
 
 ## Code Review Rules
 
-For reviewers, Codex included. Flag as P1:
+<!-- house:review v1 begin. Copied from FieldmouseWorks/burrow house/review.md, verbatim. Change it there, not here: burrow's house sync rewrites everything between these markers. -->
+For reviewers, the review bot included. Flag as P1:
 
 - a change that makes a check pass without fixing the thing it checks
 - tests or checks weakened, skipped or deleted to get green
 - secrets, tokens or personal data in the diff or the logs it adds
 - behavior changed beyond what the PR says it does
+<!-- house:review end -->
 - a tracked file that mustn't be public: everything but `README.md` and
   dotfiles is published on the site as soon as it merges
 - a broken page, asset or link on the live site: a removed or renamed file
