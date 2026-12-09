@@ -199,18 +199,19 @@
         <code>cn why FILE:LINE</code> names the change that brought a line
         onto trunk, from the ledger or, in any clone, from the git notes
         Conary writes. The ledger is anchored at a ref on GitHub, so a log
-        that loses history is refused, and agents read it through an MCP
-        server.
+        that loses history is refused, and <code>conary-mcp</code> offers it
+        to agents as MCP tools.
       </p>
       <p class="caution">
-        Early development: recording, <code>why</code> and undo work today.
-        Undo reverts a landed change by its PR, a session's changes or
-        everything since a time, always as a new change. Conary also decides
-        each change's class (<code>cn class</code> / <code>cn policy</code>),
-        runs the merge train (testing ready changes together in one gate run),
-        and shadows landing decisions alongside burrow's steward as it takes
-        over the steward's jobs one at a time. See the
-        <a href="https://github.com/FieldmouseWorks/Conary/blob/main/docs/DESIGN.md#12-roadmap">roadmap</a>.
+        Early development: <code>conaryd</code> records every PR, decides each
+        change's class (<code>cn class</code> / <code>cn policy</code>), asks
+        for reviews, runs proofs and the merge train (testing ready changes
+        together in one gate run), lands what the evidence allows, and opens
+        undos (by PR, by agent session, or since a point in time, always as a
+        new change). Also runs standalone on standard Linux without Nix via
+        <code>conary-plugin v5</code>, with <code>cn flow pause</code> /
+        <code>resume</code>. See the
+        <a href="https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md">Canon</a>.
       </p>
       <a class="repo-link" href="https://github.com/FieldmouseWorks/Conary">FieldmouseWorks/Conary <span aria-hidden="true">↗</span></a>
     </article>
