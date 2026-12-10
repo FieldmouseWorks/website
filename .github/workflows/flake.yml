@@ -12,7 +12,7 @@ on:
     branches: [main, "conary/train/**"]
 jobs:
   check:
-    uses: FieldmouseWorks/burrow/.github/workflows/flake-check.yml@202d1c06990656145a30a290b8dd134f61006b4a # main
+    uses: FieldmouseWorks/burrow/.github/workflows/flake-check.yml@a873cce7b3800439304ad89612ac7eb2e3cbdca1 # main
     # What the shared workflow needs to attest its result.
     permissions:
       contents: read
