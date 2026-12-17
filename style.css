@@ -14,9 +14,9 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --measure: 34rem;
+  --measure: 38rem;
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --shaft-angle: 34deg;
+  --shaft-angle: 23deg;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,6 +37,16 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 a:hover { color: var(--straw); }
 a:focus-visible { outline: 2px solid var(--straw); outline-offset: 3px; }
 img { display: block; max-width: 100%; height: auto; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  background: var(--ink-2);
+  color: var(--paper);
+  padding: 0.08em 0.32em;
+  border-radius: 2px;
+  white-space: nowrap;
+}
 
 /* ---------- masthead ---------- */
 
@@ -78,7 +88,7 @@ img { display: block; max-width: 100%; height: auto; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(3rem, 8vh, 6rem) var(--gutter) clamp(3rem, 8vh, 6rem);
+  padding: clamp(3rem, 7vh, 5.5rem) var(--gutter) clamp(3rem, 7vh, 5.5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
@@ -86,14 +96,15 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* The shaft is the diagonal slash from the mark, scaled to the page.
-   It opens on load, from the top-right, like a door. */
+   Positioned on the right so it cuts boldly across the display headline
+   and the mark without slicing through the body lede. */
 .shaft {
   position: absolute;
   z-index: 0;
-  top: -40%;
-  right: 12%;
-  width: clamp(14rem, 28vw, 24rem);
-  height: 190%;
+  top: -35%;
+  right: -3%;
+  width: clamp(11rem, 21vw, 19rem);
+  height: 185%;
   background: var(--paper);
   transform-origin: top center;
   transform: rotate(var(--shaft-angle)) scaleX(1);
@@ -109,35 +120,43 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 60rem;
-  mix-blend-mode: difference; /* text inverts where it crosses the shaft */
+  max-width: 56rem;
 }
 
 .hero h1 {
   margin: 0 0 1.5rem;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(3.75rem, 12vw, 10.5rem);
+  font-size: clamp(3.5rem, 11vw, 9.75rem);
   line-height: 0.86;
   letter-spacing: 0.005em;
   text-transform: uppercase;
   color: var(--paper);
+  mix-blend-mode: difference; /* display type inverts cleanly where it crosses the shaft */
 }
 .hero h1 span { display: block; }
 .hero h1 span:nth-child(2) { padding-left: 0.12em; }
 
 .lede {
-  max-width: var(--measure);
+  max-width: min(33rem, 50vw);
   margin: 0 0 2rem;
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-size: clamp(1.0625rem, 1.45vw, 1.2rem);
   color: var(--paper);
 }
 
-.hero-links { margin: 0; }
+.hero-links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
 .button {
   display: inline-block;
-  padding: 0.7rem 1.1rem;
+  padding: 0.7rem 1.15rem;
   border: 1.5px solid var(--paper);
+  background: var(--ink);
   font-family: var(--mono);
   font-size: 0.875rem;
   text-decoration: none;
@@ -145,10 +164,17 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .button:hover { background: var(--paper); color: var(--ink); }
 
+.text-link {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ash);
+}
+.text-link:hover { color: var(--straw); }
+
 .hero-mark {
   position: relative;
   z-index: 1;
-  width: clamp(12rem, 24vw, 22rem);
+  width: clamp(11rem, 22vw, 20rem);
   margin-bottom: -0.5rem;
   mix-blend-mode: difference;
   opacity: 0.95;
@@ -162,8 +188,13 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ---------- section scaffolding ---------- */
 
+.section {
+  padding: clamp(3rem, 7vh, 5.25rem) var(--gutter);
+  border-top: 1px solid var(--ink-2);
+}
+
 .eyebrow {
-  margin: 0 0 2.5rem;
+  margin: 0 0 2rem;
   font-family: var(--mono);
   font-weight: 500;
   font-size: 0.8125rem;
@@ -173,27 +204,40 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .eyebrow::before { content: "// "; color: var(--graphite); }
 
-/* ---------- projects ---------- */
+.section-intro {
+  margin: -1rem 0 2.25rem;
+  max-width: 48rem;
+  color: var(--ash);
+}
 
-.projects {
-  padding: clamp(3rem, 8vh, 6rem) var(--gutter);
-  border-top: 1px solid var(--ink-2);
+/* ---------- project grids ---------- */
+
+.grid-two {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-  column-gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
   row-gap: 3rem;
 }
-.projects > .eyebrow, .projects > .supporting { grid-column: 1 / -1; }
+
+.grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.75rem, 4vw, 3.5rem);
+  row-gap: 2.5rem;
+}
 
 .project { max-width: var(--measure); }
-.project > header { margin-bottom: 1.25rem; }
+.project > header { margin-bottom: 1.15rem; }
 .project h3 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.65rem;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-size: clamp(2.5rem, 4.5vw, 3.5rem);
   line-height: 0.9;
   text-transform: uppercase;
+}
+.project--compact h3 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
 }
 .project h3 a { text-decoration: none; }
 .project h3 a:hover { color: var(--straw); }
@@ -201,54 +245,86 @@ img { display: block; max-width: 100%; height: auto; }
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 0.35rem 1.35rem;
   margin: 0;
   font-family: var(--mono);
   font-size: 0.8125rem;
 }
-.meta div { display: flex; gap: 0.5rem; }
+.meta div { display: flex; gap: 0.45rem; }
 .meta dt { color: var(--ash); }
 .meta dt::after { content: ":"; }
 .meta dd { margin: 0; }
 .meta .status { color: var(--straw); }
 
-.project p { margin: 0 0 1rem; }
+.project p { margin: 0 0 0.95rem; }
+
+.points {
+  margin: 0 0 1.1rem;
+  padding-left: 1.15rem;
+}
+.points li {
+  margin: 0 0 0.5rem;
+}
+.points li::marker {
+  color: var(--straw);
+}
+
 .caution {
   font-style: italic;
+  font-size: 0.95rem;
   color: var(--ash);
 }
 .repo-link {
   display: inline-block;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   font-family: var(--mono);
   font-size: 0.8125rem;
 }
 
-.supporting {
+/* ---------- verification & hardware crates band ---------- */
+
+.crate-group {
+  border-top: 1px solid var(--graphite);
+  padding-top: 1.15rem;
+}
+.crate-group h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--straw);
+}
+.crate-group p {
+  margin: 0 0 0.85rem;
+  font-size: 0.98rem;
+}
+.crate-list {
+  list-style: none;
   margin: 0;
-  max-width: var(--measure);
-  color: var(--ash);
+  padding: 0;
+  font-size: 0.95rem;
+}
+.crate-list li {
+  margin: 0 0 0.45rem;
+}
+.crate-list a {
+  font-family: var(--mono);
+  font-size: 0.84rem;
 }
 
 /* ---------- how the work gets done ---------- */
 
-.how {
-  padding: clamp(3rem, 8vh, 6rem) var(--gutter);
-  border-top: 1px solid var(--ink-2);
-}
-.how p { margin: 0 0 1rem; max-width: var(--measure); }
+.how p { margin: 0 0 1rem; max-width: 46rem; }
 .how p:last-child { margin-bottom: 0; }
 
 /* ---------- the name ---------- */
 
-.name {
-  padding: clamp(3rem, 8vh, 6rem) var(--gutter);
-  border-top: 1px solid var(--ink-2);
-}
 .name blockquote {
   margin: 0;
   max-width: 44rem;
-  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  font-size: clamp(1.375rem, 2.5vw, 1.9rem);
   line-height: 1.35;
   font-weight: 400;
 }
@@ -280,11 +356,19 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--ash);
   font-size: 0.9375rem;
 }
-.colophon p { max-width: var(--measure); margin: 0 0 1rem; }
+.colophon p { max-width: 46rem; margin: 0 0 1rem; }
 .colophon .links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-family: var(--mono); font-size: 0.8125rem; }
 .colophon .fine { font-size: 0.8125rem; margin: 0; }
 
 /* ---------- responsive ---------- */
+
+@media (max-width: 60rem) {
+  .grid-three { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 52rem) {
+  .grid-two { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 40rem) {
   .masthead nav { gap: 1rem; }
@@ -292,8 +376,9 @@ img { display: block; max-width: 100%; height: auto; }
   .masthead nav .wide-only { display: none; }
   .brand span { font-size: 0.95rem; }
   .hero { grid-template-columns: 1fr; }
-  .shaft { right: -10%; width: 40vw; }
-  .hero-mark { width: 9rem; justify-self: end; margin-top: 1.5rem; margin-bottom: 0; opacity: 0.8; }
+  .lede { max-width: 100%; }
+  .shaft { right: -26%; width: 32vw; --shaft-angle: 14deg; opacity: 0.18; }
+  .hero-mark { width: 8.5rem; justify-self: end; margin-top: 1.5rem; margin-bottom: 0; opacity: 0.85; }
 }
 
 /* ---------- motion ---------- */

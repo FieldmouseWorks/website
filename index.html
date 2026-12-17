@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fieldmouse Works — Open tools for closed systems</title>
-<meta name="description" content="Fieldmouse Works builds signed provenance and reversibility tooling for AI coding agents, undoable NixOS infrastructure, proven upgrade paths for old Linux machines, and self-hosted software for emergency communications. Open tools for closed systems.">
+<meta name="description" content="Fieldmouse Works is Peter Permenter's open-source engineering workshop: signed provenance and reversibility for AI coding agents, undoable NixOS infrastructure, deterministic Rust hardware verification, legacy Linux upgrade routes, and open civic tools.">
 <meta property="og:title" content="Fieldmouse Works">
-<meta property="og:description" content="Signed provenance for agent-written code, undoable NixOS infrastructure, legacy Linux upgrade routes, and open self-hosted public-safety tools. Open tools for closed systems.">
+<meta property="og:description" content="Signed provenance for agent-written code, undoable NixOS infrastructure, deterministic Rust hardware verification, legacy Linux upgrade routes, and open civic tools.">
 <meta property="og:url" content="https://fieldmouseworks.com/">
 <meta property="og:image" content="https://fieldmouseworks.com/assets/og-image.png">
 <meta property="og:type" content="website">
@@ -29,8 +29,8 @@
   </a>
   <nav aria-label="Primary">
     <a href="#projects">Projects</a>
+    <a class="wide-only" href="#verification">Verification</a>
     <a class="wide-only" href="#how">How it's built</a>
-    <a class="wide-only" href="#name">The name</a>
     <a href="https://github.com/FieldmouseWorks" rel="me">GitHub <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
@@ -46,219 +46,235 @@
         <span>systems.</span>
       </h1>
       <p class="lede">
-        Fieldmouse Works builds open-source software for ecosystems that are
-        expensive, restrictive, difficult to leave, or designed around
-        permanent vendor dependence. The goal is practical: you should be able
-        to run the software, understand it, move your data, and keep operating
-        on your own terms.
+        Peter Permenter's open-source engineering workshop—building signed
+        provenance and reversibility for AI coding agents, undoable NixOS
+        infrastructure, deterministic Rust hardware verification, and
+        self-hosted Linux and civic tools. You should be able to run the
+        software, verify what it did, move your data, and recover cleanly on
+        your own terms.
       </p>
       <p class="hero-links">
         <a class="button" href="https://github.com/FieldmouseWorks">See the repositories <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/TusanHomichi">Personal GitHub <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#contact">Contact</a>
       </p>
     </div>
     <img class="hero-mark" src="assets/mark-reversed.png" alt="The Fieldmouse Works mark: a field mouse on a rock, looking up into a shaft of light." width="800" height="800">
   </section>
 
-  <section class="projects" id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="eyebrow">Current projects</h2>
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="eyebrow">Primary work · Agent infrastructure &amp; provenance</h2>
+    <div class="grid-two">
+      <article class="project">
+        <header>
+          <h3><a href="https://github.com/FieldmouseWorks/Conary">Conary</a></h3>
+          <dl class="meta">
+            <div><dt>Language</dt><dd>Rust</dd></div>
+            <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/Conary/blob/main/LICENSE">MIT</a></dd></div>
+            <div><dt>Status</dt><dd class="status">active development</dd></div>
+          </dl>
+        </header>
+        <p>
+          Signed provenance ledger for code that agents write, layered on top
+          of plain git and GitHub. Every pull request carries its intent,
+          authoring session, risk class, pushed heads, and independent attested
+          evidence in an append-only op log anchored at a GitHub ref.
+        </p>
+        <ul class="points">
+          <li><strong>Line-level provenance anywhere:</strong> <code>cn why FILE:LINE</code> answers from the ledger or from <code>refs/notes/conary</code> git notes in any fresh clone.</li>
+          <li><strong>Blast-radius rollback:</strong> <code>cn undo</code> reverts a PR, an entire agent session across repos, or everything since a timestamp—always as a new change.</li>
+          <li><strong>Agent-legible interfaces:</strong> read-only <code>conaryd</code> Unix socket daemon, <code>conary-mcp</code> MCP server, and <code>gate-reuse</code> verified CI lookup server.</li>
+        </ul>
+        <p class="caution">
+          Active development with standalone Linux setup. See the
+          <a href="https://github.com/FieldmouseWorks/Conary/blob/main/docs/standalone.md">standalone guide</a>
+          and
+          <a href="https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md">Canon</a>.
+        </p>
+        <a class="repo-link" href="https://github.com/FieldmouseWorks/Conary">FieldmouseWorks/Conary <span aria-hidden="true">↗</span></a>
+      </article>
 
-    <article class="project">
-      <header>
-        <h3><a href="https://github.com/FieldmouseWorks/Conary">Conary</a></h3>
-        <dl class="meta">
-          <div><dt>Language</dt><dd>Rust</dd></div>
-          <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/Conary/blob/main/LICENSE">MIT</a></dd></div>
-          <div><dt>Status</dt><dd class="status">active development</dd></div>
-        </dl>
-      </header>
-      <p>
-        The signed provenance ledger for code that agents write, on top of
-        plain git and GitHub. Every change carries why it exists, who made it,
-        and what proved it: Conary records every pull request on a machine's
-        repositories with its intent, its authoring session, its class, every
-        pushed head, the attested evidence produced outside the authoring
-        session, and where it landed.
-      </p>
-      <p>
-        <code>cn why FILE:LINE</code> names the change that brought a line
-        onto trunk, from the ledger or from <code>refs/notes/conary</code> git
-        notes in any fresh clone. The append-only op log is anchored at a ref
-        on GitHub so a log that loses history is refused; <code>conaryd</code>
-        serves the ledger read-only over a Unix socket,
-        <code>conary-mcp</code> exposes it to agents as MCP tools, and
-        <code>gate-reuse</code> serves verified CI check lookups.
-      </p>
-      <p class="caution">
-        Active development: recording, <code>cn why</code>,
-        <code>cn search</code>, <code>cn class</code>, <code>cn policy</code>,
-        <code>cn attest</code>, <code>cn undo</code> (reverting by PR, agent
-        session, or timestamp, always as a new change),
-        <code>conary-mcp</code>, <code>gate-reuse</code>, and standalone Linux
-        setup work today. See the
-        <a href="https://github.com/FieldmouseWorks/Conary/blob/main/docs/standalone.md">standalone guide</a>
-        and
-        <a href="https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md">Canon</a>.
-      </p>
-      <a class="repo-link" href="https://github.com/FieldmouseWorks/Conary">FieldmouseWorks/Conary <span aria-hidden="true">↗</span></a>
-    </article>
-
-    <article class="project">
-      <header>
-        <h3><a href="https://github.com/FieldmouseWorks/burrow">burrow</a></h3>
-        <dl class="meta">
-          <div><dt>Language</dt><dd>Nix, Rust</dd></div>
-          <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/burrow/blob/main/LICENSE">MIT</a></dd></div>
-          <div><dt>Status</dt><dd class="status">in daily use</dd></div>
-        </dl>
-      </header>
-      <p>
-        NixOS modules and shared project tooling for a self-operating,
-        undoable host. burrow pairs an interactive developer machine with a
-        layered safety net so coding agents can work freely without constant
-        permission prompts: ZFS <code>@pre-*</code> snapshot delegation and
-        pruning, a dead man's switch that reverts unconfirmed system changes,
-        GRUB kernel trial boots, encrypted off-site ZFS-snapshot backups via
-        restic and rclone with restore drills, hardware watchdog, and
-        <code>systemd-oomd</code> protection.
-      </p>
-      <p>
-        It also provides shared build and GitHub infrastructure: an
-        OIDC-attested Nix binary cache, per-App GitHub installation-token
-        broker over Unix sockets, socket-activated webhook dispatcher,
-        chrooted per-user <code>sccache</code>, CPU and memory admission
-        control (<code>heavy</code> slots and
-        <code>burrow-eval-reserve</code>), on-demand signed-in Chromium via
-        Playwright MCP and noVNC, and Conary ledger integration.
-      </p>
-      <p class="caution">
-        In daily use on one host; options may still move. Read the
-        <a href="https://github.com/FieldmouseWorks/burrow#readme">README</a>
-        and
-        <a href="https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md">Canon</a>.
-      </p>
-      <a class="repo-link" href="https://github.com/FieldmouseWorks/burrow">FieldmouseWorks/burrow <span aria-hidden="true">↗</span></a>
-    </article>
-
-    <article class="project">
-      <header>
-        <h3><a href="https://github.com/FieldmouseWorks/wend">wend</a></h3>
-        <dl class="meta">
-          <div><dt>Language</dt><dd>Python, Rust</dd></div>
-          <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/wend#license">MIT OR Apache-2.0</a></dd></div>
-          <div><dt>Status</dt><dd class="status">early</dd></div>
-        </dl>
-      </header>
-      <p>
-        Upgrade a 2007 server to today, one release at a time, along a path
-        someone already proved works. wend is a map of small, reviewed fixes
-        for the places where a plain release upgrade breaks, pinned into
-        release-to-release routes. The machine's native package manager stays
-        in charge.
-      </p>
-      <p>
-        Every route carries evidence: replays from scratch on test machines in
-        which every health check stayed green. Routes with passing replays now
-        cover Debian 4.0 etch to Debian 13, Ubuntu 14.04 to 26.04, and
-        CentOS 4, 5, 7, and 8 to AlmaLinux 10.
-      </p>
-      <p>
-        A static Rust client is in progress. It will fingerprint a machine,
-        pick a route, snapshot before each hop, and roll back if a check fails, with no
-        model. Pinned to a proven run, it fetches the exact bytes that run
-        used, by sha256, and refuses anything that doesn't match.
-      </p>
-      <p class="caution">
-        Early: CI proves each route's userland in a chroot; kernels,
-        bootloaders, and real reboots are tested separately in
-        maintainer-run VMs. The fix format may still change. Read the
-        <a href="https://github.com/FieldmouseWorks/wend#readme">README</a>
-        and <a href="https://github.com/FieldmouseWorks/wend/blob/main/SPEC.md">spec</a>.
-      </p>
-      <a class="repo-link" href="https://github.com/FieldmouseWorks/wend">FieldmouseWorks/wend <span aria-hidden="true">↗</span></a>
-    </article>
-
-    <article class="project">
-      <header>
-        <h3><a href="https://github.com/FieldmouseWorks/consolebook">Consolebook</a></h3>
-        <dl class="meta">
-          <div><dt>Language</dt><dd>Rust</dd></div>
-          <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/consolebook/blob/main/LICENSE">AGPL-3.0-only</a></dd></div>
-          <div><dt>Status</dt><dd class="status">pre-alpha, <a href="https://github.com/FieldmouseWorks/consolebook/releases/latest">v0.3.0</a></dd></div>
-        </dl>
-      </header>
-      <p>
-        Designed and built by a working 911 dispatcher. Self-hosted training
-        records for 911 centers: versioned programs, Daily Observation Reports,
-        weekly summaries, task signoffs, and each trainee's complete file,
-        with agency-owned data and portable records.
-      </p>
-      <p>
-        Implemented workflows include assignment-scoped access, immutable
-        finalized records, acknowledgments, amendments, retention policies and
-        holds, record exports, trainee packets, and a complete installation
-        export that carries everything except credentials. Every export
-        verifies from the file alone.
-      </p>
-      <p>
-        Rust and Axum, SQLite, and an embedded SvelteKit interface:
-        <strong>one executable and one data directory per installation</strong>,
-        installed and upgraded with one command. Every upgrade that migrates
-        the database takes a validated backup first. A small center should be
-        able to operate its own system without a collection of external
-        services.
-      </p>
-      <p>
-        To look around, <code>npm run demo</code> serves a throwaway
-        installation filled with an invented agency's records.
-      </p>
-      <p class="caution">
-        Pre-alpha: usable for development and evaluation only. Use invented
-        data, never production or personnel records. Confirmed disposition,
-        deterministic PDFs, and restore drills on real hosts remain on the
-        <a href="https://github.com/FieldmouseWorks/consolebook/blob/main/docs/roadmap.md">roadmap</a>.
-      </p>
-      <a class="repo-link" href="https://github.com/FieldmouseWorks/consolebook">FieldmouseWorks/consolebook <span aria-hidden="true">↗</span></a>
-    </article>
-
-    <article class="project">
-      <header>
-        <h3><a href="https://github.com/FieldmouseWorks/callcraft">Callcraft</a></h3>
-        <dl class="meta">
-          <div><dt>Language</dt><dd>Rust</dd></div>
-          <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/callcraft/blob/main/LICENSE">MIT</a></dd></div>
-          <div><dt>Status</dt><dd class="status">early development</dd></div>
-        </dl>
-      </header>
-      <p>
-        A free alternative to closed 911 dispatcher training simulators. The
-        product is the open scenario and rubric format so agencies keep
-        ownership of their training content when contracts change.
-      </p>
-      <p>
-        Includes a schema validator, deterministic checklist scorer linking
-        rubric evidence back to the call transcript, text-mode runner,
-        loopback web UI (<code>callcraft serve</code>), native Tauri desktop
-        shell, and structured scenario authoring with swappable local voice
-        and model adapters.
-      </p>
-      <p class="caution">
-        Early development: pilot instrumentation and human-vs-machine grading
-        agreement remain on the
-        <a href="https://github.com/FieldmouseWorks/callcraft/blob/main/docs/ROADMAP.md">roadmap</a>.
-      </p>
-      <a class="repo-link" href="https://github.com/FieldmouseWorks/callcraft">FieldmouseWorks/callcraft <span aria-hidden="true">↗</span></a>
-    </article>
-
-    <p class="supporting">
-      Fieldmouse Works focuses on signed agent provenance, undoable Linux
-      infrastructure, legacy upgrade verification, and open emergency-communications
-      tools. For Peter's clean-room <code>#![no_std]</code> hardware audio
-      emulators, shared verification kit, and native game reconstructions,
-      visit his <a href="https://github.com/TusanHomichi">personal GitHub profile</a>.
-    </p>
+      <article class="project">
+        <header>
+          <h3><a href="https://github.com/FieldmouseWorks/burrow">burrow</a></h3>
+          <dl class="meta">
+            <div><dt>Language</dt><dd>Nix, Rust</dd></div>
+            <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/burrow/blob/main/LICENSE">MIT</a></dd></div>
+            <div><dt>Status</dt><dd class="status">in daily use</dd></div>
+          </dl>
+        </header>
+        <p>
+          NixOS modules and shared project tooling for a self-operating,
+          undoable developer host—pairing interactive agent workflows with a
+          layered recovery and CI substrate so mistakes are cheap to reverse.
+        </p>
+        <ul class="points">
+          <li><strong>Reversible host state:</strong> ZFS <code>@pre-*</code> snapshot delegation, dead-man's-switch system switches (<code>HOST-switch</code> / <code>HOST-confirm</code>), and GRUB kernel trial boots.</li>
+          <li><strong>Health &amp; off-site recovery:</strong> encrypted restic + rclone backups with daily restore drills, hardware watchdog, <code>systemd-oomd</code>, and external healthchecks.</li>
+          <li><strong>Shared build &amp; GitHub plumbing:</strong> OIDC-attested Nix binary cache, per-App GitHub token broker, webhook receiver, chrooted <code>sccache</code>, <code>heavy</code> slot queue, on-demand Playwright MCP browser, and Conary integration.</li>
+        </ul>
+        <p class="caution">
+          In daily use on one host; options may still move. Read the
+          <a href="https://github.com/FieldmouseWorks/burrow#readme">README</a>
+          and
+          <a href="https://github.com/FieldmouseWorks/burrow/blob/main/docs/CANON.md">Canon</a>.
+        </p>
+        <a class="repo-link" href="https://github.com/FieldmouseWorks/burrow">FieldmouseWorks/burrow <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
   </section>
 
-  <section class="how" id="how" aria-labelledby="how-title">
+  <section class="section" id="verification" aria-labelledby="verification-title">
+    <h2 id="verification-title" class="eyebrow">Deterministic verification &amp; clean-room hardware crates</h2>
+    <p class="section-intro">
+      Golden-reference verification harnesses, published <code>#![no_std]</code>
+      sound-chip emulators, and cartridge-verified native engines maintained on
+      Peter's <a href="https://github.com/TusanHomichi">personal GitHub</a>.
+    </p>
+    <div class="grid-three">
+      <div class="crate-group">
+        <h3>Shared verification &amp; engine kit</h3>
+        <p>
+          MIT-licensed Rust building blocks shared across independent clean-room
+          engines without duplicating verification, schema, or pack plumbing.
+        </p>
+        <ul class="crate-list">
+          <li><a href="https://github.com/TusanHomichi/reborn-kit">reborn-kit</a> — <code>kit-oracle</code> (lockstep replay, exact RGB24 checks, SHA-256 frame receipts), <code>kit-pack</code> (patch engine &amp; Draft 2020-12 schemas), <code>kit-bevy-host</code> (offscreen software-Vulkan pixel readback), and <code>kit-audio</code>.</li>
+        </ul>
+      </div>
+
+      <div class="crate-group">
+        <h3>Published #![no_std] chip crates</h3>
+        <p>
+          Zero third-party dependencies, <code>#![forbid(unsafe_code)]</code>,
+          MIT licensed, and published on crates.io with register-level control
+          and save states.
+        </p>
+        <ul class="crate-list">
+          <li><a href="https://github.com/TusanHomichi/opn2">opn2</a> (<code>v0.2.0</code>) — Yamaha YM2612 / YM3438 FM synth</li>
+          <li><a href="https://github.com/TusanHomichi/sn76489">sn76489</a> (<code>v0.2.0</code>) — TI SN76489 / Sega PSG</li>
+          <li><a href="https://github.com/TusanHomichi/s-apu">s-apu</a> (<code>v0.2.0</code>) — SNES Sony S-SMP (SPC700) &amp; S-DSP</li>
+          <li><a href="https://github.com/TusanHomichi/rp2a03">rp2a03</a> (<code>v0.1.1</code>) — NES/Famicom APU + 6 expansion chips</li>
+        </ul>
+      </div>
+
+      <div class="crate-group">
+        <h3>Cartridge-verified native engines</h3>
+        <p>
+          Clean-room Rust engines verified against retail hardware behavior
+          (user-supplied ROM required; zero ROM bytes or assets distributed).
+        </p>
+        <ul class="crate-list">
+          <li><a href="https://github.com/TusanHomichi/PSIV">PSIV</a> (<code>v1.1.1</code>) — <em>Phantasy Star IV</em>, 84-chapter byte-for-byte replay, shareable modding</li>
+          <li><a href="https://github.com/TusanHomichi/pendulum">Pendulum</a> (<code>v0.2.0</code>) — <em>Chrono Trigger</em> (Rust + Bevy, 65c816 CI oracle, MIT sandbox pack)</li>
+          <li><a href="https://github.com/TusanHomichi/audible">Audible</a> — <em>Tecmo Super Bowl</em> (Rust + Bevy on <code>reborn-kit</code>, early)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title" class="eyebrow">Open Linux &amp; public-safety tools</h2>
+    <div class="grid-two">
+      <article class="project project--compact">
+        <header>
+          <h3><a href="https://github.com/FieldmouseWorks/wend">wend</a></h3>
+          <dl class="meta">
+            <div><dt>Language</dt><dd>Python, Rust</dd></div>
+            <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/wend#license">MIT OR Apache-2.0</a></dd></div>
+            <div><dt>Status</dt><dd class="status">early</dd></div>
+          </dl>
+        </header>
+        <p>
+          Proven, hop-by-hop upgrade routes for legacy Linux servers carrying
+          live services and data along (web, PHP, database, DNS) with health
+          checks green at every hop. Passing replays cover Debian 4.0 etch to
+          Debian 13, Ubuntu 14.04 to 26.04, and CentOS 4, 5, 7, and 8 to
+          AlmaLinux 10.
+        </p>
+        <p class="caution">
+          Early: CI proves userland in chroots; kernels and reboots are tested
+          in VMs. Static model-free Rust client in progress. Read the
+          <a href="https://github.com/FieldmouseWorks/wend/blob/main/SPEC.md">spec</a>.
+        </p>
+        <a class="repo-link" href="https://github.com/FieldmouseWorks/wend">FieldmouseWorks/wend <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="project project--compact">
+        <header>
+          <h3><a href="https://github.com/FieldmouseWorks/consolebook">Consolebook</a></h3>
+          <dl class="meta">
+            <div><dt>Language</dt><dd>Rust</dd></div>
+            <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/consolebook/blob/main/LICENSE">AGPL-3.0-only</a></dd></div>
+            <div><dt>Status</dt><dd class="status">pre-alpha, <a href="https://github.com/FieldmouseWorks/consolebook/releases/latest">v0.3.0</a></dd></div>
+          </dl>
+        </header>
+        <p>
+          Self-hosted 911 dispatcher training records (versioned programs, Daily
+          Observation Reports, weekly summaries, task signoffs) in one Rust +
+          Axum + SQLite + SvelteKit executable. Finalized records are immutable
+          (corrections seal amendments), and every export verifies from the file
+          alone. <code>npm run demo</code> serves an invented agency.
+        </p>
+        <p class="caution">
+          Pre-alpha: for development and evaluation with invented data only,
+          never personnel records. See the
+          <a href="https://github.com/FieldmouseWorks/consolebook/blob/main/docs/roadmap.md">roadmap</a>.
+        </p>
+        <a class="repo-link" href="https://github.com/FieldmouseWorks/consolebook">FieldmouseWorks/consolebook <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="project project--compact">
+        <header>
+          <h3><a href="https://github.com/FieldmouseWorks/callcraft">Callcraft</a></h3>
+          <dl class="meta">
+            <div><dt>Language</dt><dd>Rust</dd></div>
+            <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/callcraft/blob/main/LICENSE">MIT</a></dd></div>
+            <div><dt>Status</dt><dd class="status">early development</dd></div>
+          </dl>
+        </header>
+        <p>
+          Open alternative to closed 911 dispatcher training simulators where
+          the portable scenario and rubric format is the product. Includes a
+          schema validator, deterministic checklist scorer tied to transcript
+          evidence, loopback web runner (<code>callcraft serve</code>), native
+          Tauri shell, authoring UI, and swappable local voice/model adapters.
+        </p>
+        <p class="caution">
+          Early development; pilot instrumentation and human-vs-machine grading
+          agreement remain on the
+          <a href="https://github.com/FieldmouseWorks/callcraft/blob/main/docs/ROADMAP.md">roadmap</a>.
+        </p>
+        <a class="repo-link" href="https://github.com/FieldmouseWorks/callcraft">FieldmouseWorks/callcraft <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="project project--compact">
+        <header>
+          <h3><a href="https://github.com/FieldmouseWorks/seamline">Seamline</a></h3>
+          <dl class="meta">
+            <div><dt>Language</dt><dd>Rust</dd></div>
+            <div><dt>License</dt><dd><a href="https://github.com/FieldmouseWorks/seamline/blob/main/LICENSE-MIT">MIT OR Apache-2.0</a></dd></div>
+            <div><dt>Status</dt><dd class="status">open reference</dd></div>
+          </dl>
+        </header>
+        <p>
+          Open reference implementation of NENA's Emergency Incident Data Object
+          (EIDO, <code>NENA-STA-021.1b</code>) and <code>NENA-STA-024</code>
+          mTLS conveyance for moving incident data between disparate 911 CAD
+          systems—including a 28-rule validator, TicketsCAD v4 adapter, multi-agency
+          board, and a written standards gap register.
+        </p>
+        <p class="caution">
+          Open civic reference experiment using invented data only; never for
+          production or real incident data. See
+          <a href="https://github.com/FieldmouseWorks/seamline/blob/main/docs/GAPS.md">docs/GAPS.md</a>.
+        </p>
+        <a class="repo-link" href="https://github.com/FieldmouseWorks/seamline">FieldmouseWorks/seamline <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section how" id="how" aria-labelledby="how-title">
     <h2 id="how-title" class="eyebrow">How the work gets done</h2>
     <p>
       AI coding agents write the code here, under Peter's direction; his work
@@ -267,8 +283,8 @@
       and undoable infrastructure. Rather than relying on brittle permission
       prompts or unverified self-checks, agents work against real local and CI
       gates—NixOS VM boots, fresh Linux upgrade replays, golden-reference
-      comparisons, and static checks—where evidence is produced outside the
-      authoring session.
+      hardware comparisons, and static checks—where evidence is produced
+      outside the authoring session.
     </p>
     <p>
       Recovery and auditability are built into the substrate:
@@ -281,7 +297,7 @@
     </p>
   </section>
 
-  <section class="name" id="name" aria-labelledby="name-title">
+  <section class="section name" id="name" aria-labelledby="name-title">
     <h2 id="name-title" class="eyebrow">About the name</h2>
     <blockquote>
       <p>
@@ -295,16 +311,18 @@
 
 </main>
 
-<footer class="colophon">
+<footer class="colophon" id="contact">
   <p>
     Built by <a href="https://github.com/TusanHomichi">Peter Permenter</a>,
-    an AI-agent systems and infrastructure engineer focused on explicit state,
-    deterministic verification, reversibility, and software that stays
-    operable without a permanent vendor relationship.
+    an AI-agent systems, provenance, and verification engineer (Rust, Linux,
+    NixOS). Open to remote AI-native systems, infrastructure, and platform
+    engineering roles (US or Europe).
   </p>
   <p class="links">
     <a href="https://github.com/FieldmouseWorks">github.com/FieldmouseWorks</a>
+    <a href="https://github.com/TusanHomichi">github.com/TusanHomichi</a>
     <a href="mailto:peter@fieldmouseworks.com">peter@fieldmouseworks.com</a>
+    <a href="/privacy">Privacy</a>
   </p>
   <p class="fine">Project documentation and contribution routes live in each repository.</p>
 </footer>
