@@ -83,7 +83,7 @@
         <ul class="points">
           <li><strong>Line-level provenance anywhere:</strong> <code>cn why FILE:LINE</code> answers from the ledger or from <code>refs/notes/conary</code> git notes in any fresh clone.</li>
           <li><strong>Blast-radius rollback:</strong> <code>cn undo</code> reverts a PR, an entire agent session across repos, or everything since a timestamp—always as a new change.</li>
-          <li><strong>Agent-legible interfaces:</strong> read-only <code>conaryd</code> Unix socket daemon, <code>conary-mcp</code> MCP server, and <code>gate-reuse</code> verified CI lookup server.</li>
+          <li><strong>Agent-legible interfaces:</strong> read-only <code>conaryd</code> Unix socket daemon and <code>conary-mcp</code> MCP server, letting agents ship without merge-path interference while keeping audit trails and rollback ready.</li>
         </ul>
         <p class="caution">
           Active development with standalone Linux setup. See the
@@ -104,14 +104,14 @@
           </dl>
         </header>
         <p>
-          NixOS modules and shared project tooling for a self-operating,
-          undoable developer host—pairing interactive agent workflows with a
-          layered recovery and CI substrate so mistakes are cheap to reverse.
+          Reusable NixOS modules for an undoable agent-driven host—giving
+          coding agents the machine as their hands while keeping layered
+          recovery and takeover rails for the operator.
         </p>
         <ul class="points">
           <li><strong>Reversible host state:</strong> ZFS <code>@pre-*</code> snapshot delegation, dead-man's-switch system switches (<code>HOST-switch</code> / <code>HOST-confirm</code>), and GRUB kernel trial boots.</li>
-          <li><strong>Health &amp; off-site recovery:</strong> encrypted restic + rclone backups with daily restore drills, hardware watchdog, <code>systemd-oomd</code>, and external healthchecks.</li>
-          <li><strong>Shared build &amp; GitHub plumbing:</strong> OIDC-attested Nix binary cache, per-App GitHub token broker, webhook receiver, chrooted <code>sccache</code>, <code>heavy</code> slot queue, on-demand Playwright MCP browser, and Conary integration.</li>
+          <li><strong>Health &amp; off-site recovery:</strong> encrypted restic + rclone backups with daily restore drills, hardware watchdog, <code>systemd-oomd</code>, Hetzner out-of-band recovery, and external healthchecks.</li>
+          <li><strong>Agent hands with human takeover:</strong> per-App GitHub installation-token broker, chrooted <code>sccache</code>, and on-demand signed-in Chromium exposed via Playwright MCP and noVNC.</li>
         </ul>
         <p class="caution">
           In daily use on one host; options may still move. Read the
