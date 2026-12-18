@@ -36,12 +36,11 @@ Use `area: plain sentence` (lowercase after the colon, no trailing period, no `f
 
 ## Build and test
 
-There's nothing to build. `nix flake check` is the gate, the same locally and
-in CI: the W3C Nu validator over every page and stylesheet, and lychee,
-offline, over every local link, asset and `#fragment`. `nix develop` has both
-tools. To look at it, serve the folder (`python3 -m http.server`) and open
-`/privacy.html` rather than `/privacy`: only nginx does the extensionless
-fallback.
+There's nothing to build. CI (`.github/workflows/ci.yml`) runs the W3C Nu
+validator (`vnu`) over every page and stylesheet, and `lychee` offline over
+every local link, asset, and `#fragment`. To preview locally, serve the folder
+(`python3 -m http.server`) and open `/privacy.html` rather than `/privacy`:
+only nginx does the extensionless fallback.
 
 <!-- house:prs v1 begin. Copied from FieldmouseWorks/burrow house/prs.md, verbatim. Change it there, not here. -->
 ## Pull requests

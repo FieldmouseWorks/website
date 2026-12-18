@@ -1,0 +1,24 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML and CSS
+        run: |
+          curl -fsSL --retry 3 -o /tmp/vnu.jar https://github.com/validator/validator/releases/latest/download/vnu.jar
+          java -jar /tmp/vnu.jar --errors-only --also-check-css --skip-non-html .
+      - name: Check local links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress --include-fragments
+            --root-dir . --fallback-extensions html --index-files index.html
+            ./*.html style.css
+          fail: true
