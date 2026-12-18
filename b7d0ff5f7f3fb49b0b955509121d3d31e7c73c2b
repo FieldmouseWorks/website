@@ -1,0 +1,109 @@
+{
+  "conary": "note v1",
+  "change": "5rrg295y45baa1wva5v0gn5rsq",
+  "repo": {
+    "owner": "FieldmouseWorks",
+    "name": "website"
+  },
+  "pr": 221,
+  "url": "https://github.com/FieldmouseWorks/website/pull/221",
+  "summary": "site: refresh Conary, burrow, and workflow narrative and add Callcraft",
+  "task": null,
+  "author": {
+    "kind": "person",
+    "login": "TusanHomichi",
+    "id": 41281403,
+    "session": null
+  },
+  "landing": {
+    "revision": "4a2e929457b87a7b5ded418e0e88fcc60888891b6e0fbe493a68f0a7e0640a50",
+    "before": "73f63d0ba9dc7de710a5a7cc71adb17c6464d596",
+    "after": "b7d0ff5f7f3fb49b0b955509121d3d31e7c73c2b",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1797539479000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "CodeQL",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/runs/154647022068"
+    },
+    {
+      "kind": "ci",
+      "check": "check / check",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150530563/job/154646800441"
+    },
+    {
+      "kind": "ci",
+      "check": "check / negative",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150530563/job/154646731512"
+    },
+    {
+      "kind": "ci",
+      "check": "check / lane into main",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150530563/job/154646731352"
+    },
+    {
+      "kind": "ci",
+      "check": "check / commits",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150530563/job/154646730542"
+    },
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150529748/job/154646727993"
+    },
+    {
+      "kind": "ci",
+      "check": "Analyze (actions)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150524733/job/154646721131"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#221)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150529748"
+    },
+    {
+      "kind": "ci",
+      "check": "house/rust-first (#221)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150529748"
+    },
+    {
+      "kind": "ci",
+      "check": "house/timers (#221)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150529748"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#221)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150529748"
+    },
+    {
+      "kind": "ci",
+      "check": "house/guide-size (#221)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150529748"
+    },
+    {
+      "kind": "ci",
+      "check": "house/model-names (#221)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50150529748"
+    }
+  ]
+}
