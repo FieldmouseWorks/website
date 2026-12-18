@@ -15,9 +15,9 @@ It's static HTML and CSS, with no build step.
 ## Look at it and check it
 
 Serve the folder with `python3 -m http.server` and open
-<http://localhost:8000>. `nix flake check` validates every page and stylesheet
-(W3C Nu validator) and checks every local link, asset and `#fragment` offline
-(lychee); CI runs the same on every PR.
+<http://localhost:8000>. CI (`.github/workflows/ci.yml`) validates every page
+and stylesheet (W3C Nu validator) and checks every local link, asset and
+`#fragment` offline (`lychee --offline`) on every PR.
 
 ## Deploy
 
