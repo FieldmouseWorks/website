@@ -1,0 +1,97 @@
+{
+  "conary": "note v1",
+  "change": "27fxd127a6t1sfp6tkszftvvdz",
+  "repo": {
+    "owner": "FieldmouseWorks",
+    "name": "website"
+  },
+  "pr": 227,
+  "url": "https://github.com/FieldmouseWorks/website/pull/227",
+  "summary": "docs, ci: refresh Conary and burrow summary and move to native CI",
+  "task": null,
+  "author": {
+    "kind": "person",
+    "login": "TusanHomichi",
+    "id": 41281403,
+    "session": null
+  },
+  "landing": {
+    "revision": "ae384dcc44055ea53e3b0cf9d4d82e279c42d870d53c122d0fc19e4abcdea973",
+    "before": "7f4fe722cfb78f07a39ddf817186844bcfba71e4",
+    "after": "642f889796b4e838853ec1d8a677518c7acfbe57",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1797624236000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377653793/job/155420928610"
+    },
+    {
+      "kind": "ci",
+      "check": "check",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377651688/job/155420919891"
+    },
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377651366/job/155420918714"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#227)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377651366"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#227)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377651366"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#227)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377651366"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#227)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377651366"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#227)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377653793"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#227)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377653793"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#227)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377653793"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#227)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50377653793"
+    }
+  ]
+}
