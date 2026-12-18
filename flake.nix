@@ -1,9 +1,9 @@
 {
   description = "fieldmouseworks.com, the Fieldmouse Works website";
 
-  # Pinned by commit, so Renovate moves it with the workflows' pins on burrow
-  # (burrow's templates/project/flake.nix).
-  inputs.burrow.url = "git+https://github.com/FieldmouseWorks/burrow?ref=main&rev=202d1c06990656145a30a290b8dd134f61006b4a";
+  # Tracks burrow's main; `flake.lock` pins the commit (`nix flake update
+  # burrow`).
+  inputs.burrow.url = "git+https://github.com/FieldmouseWorks/burrow?shallow=1";
 
   # `nix develop` for the tools, `nix flake check` for the gate (see burrow's
   # lib/project.nix). The site is static HTML and CSS, so the gate is the
