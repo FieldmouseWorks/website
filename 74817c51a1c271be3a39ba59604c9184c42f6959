@@ -1,0 +1,67 @@
+{
+  "conary": "note v1",
+  "change": "0kx5r713e1tdpsrhwjpgw4y9vs",
+  "repo": {
+    "owner": "FieldmouseWorks",
+    "name": "website"
+  },
+  "pr": 230,
+  "url": "https://github.com/FieldmouseWorks/website/pull/230",
+  "summary": "docs: point conary canon link to conary repo",
+  "task": null,
+  "author": {
+    "kind": "person",
+    "login": "TusanHomichi",
+    "id": 41281403,
+    "session": null
+  },
+  "landing": {
+    "revision": "1389d83d13d3268cbb5a2070ba4a2644231fe3ba5f354c981f09ffbf6429f566",
+    "before": "c73c5e16bb6bf3b27d828f19cea51c8ed86bc584",
+    "after": "74817c51a1c271be3a39ba59604c9184c42f6959",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1797650977000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50437362393/job/155625118206"
+    },
+    {
+      "kind": "ci",
+      "check": "check",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50437362219/job/155625117994"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#230)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50437362393"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#230)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50437362393"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#230)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50437362393"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#230)",
+      "result": "pass",
+      "source": "https://github.com/FieldmouseWorks/website/actions/runs/50437362393"
+    }
+  ]
+}
