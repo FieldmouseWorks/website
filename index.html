@@ -109,7 +109,7 @@
           recovery and takeover rails for the operator.
         </p>
         <ul class="points">
-          <li><strong>Reversible host state:</strong> ZFS <code>@pre-*</code> snapshot delegation, dead-man's-switch system switches (<code>HOST-switch</code> / <code>HOST-confirm</code>), and GRUB kernel trial boots.</li>
+          <li><strong>Reversible host state:</strong> ZFS <code>@pre-*</code> snapshot delegation, dead-man's-switch system switches (<code>burrow-switch</code> / <code>burrow-confirm</code>), and GRUB kernel trial boots.</li>
           <li><strong>Health &amp; off-site recovery:</strong> encrypted restic + rclone backups with daily restore drills, hardware watchdog, <code>systemd-oomd</code>, Hetzner out-of-band recovery, and external healthchecks.</li>
           <li><strong>Agent hands with human takeover:</strong> per-App GitHub installation-token broker, chrooted <code>sccache</code>, and on-demand signed-in Chromium exposed via Playwright MCP and noVNC.</li>
         </ul>
