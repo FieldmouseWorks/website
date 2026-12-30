@@ -1,6 +1,4 @@
-# Nix build output and direnv's cache of the dev shell.
-/result
-/result-*
+# Local environment cache.
 /.direnv
 
 # Editors and OS.
